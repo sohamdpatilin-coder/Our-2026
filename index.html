@@ -302,8 +302,10 @@
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
     }
 
-    .rose-highlight {
+    .rose-highlight,
+    mark.hl {
       background: linear-gradient(120deg, rgba(244, 140, 163, 0.28) 0%, rgba(244, 140, 163, 0.42) 100%);
+      color: inherit;
       padding: 0 4px;
       border-radius: 4px;
     }
@@ -483,6 +485,16 @@
       opacity: 1;
       transform: translateY(0);
       pointer-events: auto;
+    }
+
+    /* Soft marker highlight for key phrases in the letter */
+    .hl {
+      background: linear-gradient(120deg, rgba(244, 140, 163, 0.38) 0%, rgba(244, 140, 163, 0.55) 100%);
+      color: inherit;
+      padding: 0 4px;
+      border-radius: 5px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
     }
   </style>
 </head>
@@ -869,7 +881,8 @@
               </div>
             </div>
 
-            <p id="letter-typewriter" class="font-handwritten text-[22px] leading-[28px] text-[#3a1a1f] min-h-[168px]">
+            <p id="letter-typewriter"
+              class="font-handwritten text-[22px] leading-[28px] text-[#3a1a1f] min-h-[168px] whitespace-pre-line">
             </p>
 
             <!-- Small Red Heart Seal in Bottom Right -->
@@ -1115,7 +1128,7 @@
       ],
 
       // Surprise 3A: Handwritten Letter
-      letterText: "You stole my hoodie, my fries and somehow my whole heart. 2026 was bad movies, long calls and me pretending I wasn't waiting for your text. Best year yet. Same time next year? I'll bring the snacks, you bring the chaos.",
+      letterText: 'You stole my hoodie, my fries and somehow <mark class="hl">my whole heart</mark>, 2026 was good enough movies, long calls, cafe hangouts, every evening food crawl 😂😂, and many more!!. You have always been a <mark class="hl">Calm to my Chaos</mark>. I hope i have been a good boyfriend!!\n<mark class="hl">I love you sooooo muchhhh bokyaaa 💗💗💗💗</mark>',
 
       // Surprise 3B: Retro Camera Roll (any number of photos) 
       cameraRoll: [
@@ -1142,7 +1155,8 @@
       wishes: [
         "celebrating every tiny victory",
         "more love & less disappointment",
-        "more growth together"
+        "more growth together",
+        "Pretty decent amout of ragebait as well !!"
       ]
     };
 
@@ -2124,24 +2138,66 @@
 
       const el = document.getElementById('letter-typewriter');
       const fullText = CONFIG.letterText;
-      // Split out final sentence for soft rose highlight
-      const lastPeriodIdx = fullText.lastIndexOf('? ');
-      const splitPoint = lastPeriodIdx !== -1 ? lastPeriodIdx + 2 : fullText.length;
+      el.innerHTML = '';
 
-      let i = 0;
-      function typeStep() {
-        if (i <= fullText.length) {
-          const current = fullText.slice(0, i);
-          if (i > splitPoint) {
-            const before = fullText.slice(0, splitPoint);
-            const highlighted = fullText.slice(splitPoint, i);
-            el.innerHTML = `${before}<span class="rose-highlight">${highlighted}</span>`;
-          } else {
-            el.textContent = current;
-          }
-          i++;
-          setTimeout(typeStep, 26);
+      // Parse optional <mark class="hl">...</mark> segments so tags aren't typed literally
+      const segments = [];
+      const markRegex = /<mark\b[^>]*>([\s\S]*?)<\/mark>/gi;
+      let hasMark = false;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = markRegex.exec(fullText)) !== null) {
+        hasMark = true;
+        if (match.index > lastIndex) {
+          segments.push({ chars: Array.from(fullText.slice(lastIndex, match.index)), highlight: false });
         }
+        segments.push({ chars: Array.from(match[1]), highlight: true });
+        lastIndex = markRegex.lastIndex;
+      }
+
+      if (hasMark) {
+        if (lastIndex < fullText.length) {
+          segments.push({ chars: Array.from(fullText.slice(lastIndex)), highlight: false });
+        }
+      } else {
+        // Fallback: highlight final sentence after '? '
+        const lastPeriodIdx = fullText.lastIndexOf('? ');
+        const splitPoint = lastPeriodIdx !== -1 ? lastPeriodIdx + 2 : fullText.length;
+        if (splitPoint > 0) {
+          segments.push({ chars: Array.from(fullText.slice(0, splitPoint)), highlight: false });
+        }
+        if (splitPoint < fullText.length) {
+          segments.push({ chars: Array.from(fullText.slice(splitPoint)), highlight: true });
+        }
+      }
+
+      let segIdx = 0;
+      let charIdx = 0;
+      let currentNode = null;
+
+      function typeStep() {
+        while (segIdx < segments.length && charIdx >= segments[segIdx].chars.length) {
+          segIdx++;
+          charIdx = 0;
+          currentNode = null;
+        }
+        if (segIdx >= segments.length) return;
+
+        const seg = segments[segIdx];
+        if (!currentNode) {
+          if (seg.highlight) {
+            currentNode = document.createElement('mark');
+            currentNode.className = 'hl';
+          } else {
+            currentNode = document.createTextNode('');
+          }
+          el.appendChild(currentNode);
+        }
+
+        currentNode.textContent += seg.chars[charIdx];
+        charIdx++;
+        setTimeout(typeStep, 26);
       }
       typeStep();
     }
