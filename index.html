@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Our 2026 Recap</title>
+
+  <!-- Google Fonts: Playfair Display (Serif), Caveat (Handwritten), Inter (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-center: #5c111b;
+      --bg-mid: #2b060b;
+      --bg-edge: #180205;
+      --cream: #fdf6ec;
+      --rose: #f48ca3;
+      --gold: #e7c39c;
+      --wax-red: #b31b1b;
+      --crimson-btn: #b92b36;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0e0204;
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Typography Helpers */
+    .font-serif-romantic {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-handwritten {
+      font-family: 'Caveat', cursive;
+    }
+
+    .font-ui {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Outer Desktop Framing & Mobile Fullscreen Container */
+    .app-viewport {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #2b070c 0%, #0d0103 100%);
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 430px;
+      background: radial-gradient(circle at 50% 42%, var(--bg-center) 0%, var(--bg-mid) 62%, var(--bg-edge) 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    @media (min-width: 480px) {
+      .app-shell {
+        height: min(860px, 94dvh);
+        border-radius: 36px;
+        border: 1px solid rgba(253, 246, 236, 0.12);
+      }
+    }
+
+    /* Soft Vignette Overlay */
+    .vignette {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 48%, rgba(12, 1, 3, 0.65) 100%);
+      z-index: 2;
+    }
+
+    /* Ambient Floating Sparkles */
+    .particles-layer {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: rgba(231, 195, 156, 0.35);
+      font-size: 10px;
+      animation: floatSparkle var(--dur, 8s) ease-in-out infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatSparkle {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0.15;
+      }
+
+      50% {
+        transform: translateY(-18px) scale(1.15);
+        opacity: 0.55;
+      }
+    }
+
+    /* Screen Transitions */
+    .screen {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 62px 24px 96px 24px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .screen::-webkit-scrollbar {
+      display: none;
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Vinyl Record Styling */
+    .vinyl-disc {
+      width: 232px;
+      height: 232px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle at center,
+          #141414 0px,
+          #141414 2px,
+          #1e1e1e 3px,
+          #121212 4px);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinSlow 14s linear infinite;
+    }
+
+    .vinyl-disc::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 40deg,
+          transparent 0deg,
+          rgba(255, 255, 255, 0.08) 30deg,
+          transparent 65deg,
+          transparent 180deg,
+          rgba(255, 255, 255, 0.06) 215deg,
+          transparent 255deg);
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spinning-paused {
+      animation-play-state: paused !important;
+    }
+
+    /* Tactile Gift Cards on Hub */
+    .gift-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+      cursor: pointer;
+    }
+
+    .gift-card:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .gift-card:active {
+      transform: scale(0.95);
+    }
+
+    /* Polaroid Cards */
+    .polaroid-card {
+      background: #fdfaf5;
+      padding: 10px 10px 28px 10px;
+      border-radius: 4px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .polaroid-card:hover {
+      transform: scale(1.04) rotate(0deg) !important;
+      z-index: 20;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Blank Image Placeholder Frame */
+    .blank-photo-slot {
+      background: linear-gradient(145deg, rgba(43, 6, 11, 0.08), rgba(92, 17, 27, 0.14));
+      border: 1.5px dashed rgba(92, 17, 27, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(92, 17, 27, 0.6);
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .blank-photo-slot-dark {
+      background: linear-gradient(145deg, rgba(253, 246, 236, 0.06), rgba(244, 140, 163, 0.08));
+      border: 1.5px dashed rgba(253, 246, 236, 0.26);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(253, 246, 236, 0.65);
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Wax Seal Envelope */
+    .envelope-wrapper {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #e03a3a 0%, #b31b1b 60%, #7a0c0c 100%);
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.28),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .envelope-open .wax-seal {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    /* Parchment Letter Paper */
+    .parchment-paper {
+      background-color: #fdf6ec;
+      background-image: repeating-linear-gradient(transparent,
+          transparent 27px,
+          rgba(180, 145, 120, 0.16) 28px);
+      color: #3a1a1f;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .rose-highlight {
+      background: linear-gradient(120deg, rgba(244, 140, 163, 0.28) 0%, rgba(244, 140, 163, 0.42) 100%);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    /* Pixel Art Heart */
+    .pixel-heart-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+      width: 96px;
+      height: 86px;
+    }
+
+    .pixel-heart-grid.large {
+      width: 144px;
+      height: 128px;
+      gap: 4px;
+    }
+
+    .pixel-cell {
+      border-radius: 2px;
+      background: transparent;
+      transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pixel-cell.border-px {
+      background: rgba(253, 246, 236, 0.85);
+    }
+
+    .pixel-cell.filled-pink {
+      background: #f48ca3;
+      box-shadow: 0 0 8px rgba(244, 140, 163, 0.5);
+    }
+
+    .pixel-cell.filled-red {
+      background: #e13b53;
+      box-shadow: 0 0 10px rgba(225, 59, 83, 0.6);
+    }
+
+    .pixel-cell.filled-shine {
+      background: #ffe3ea;
+    }
+
+    @keyframes heartPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 14px rgba(244, 140, 163, 0.35));
+      }
+
+      50% {
+        transform: scale(1.07);
+        filter: drop-shadow(0 0 24px rgba(244, 140, 163, 0.7));
+      }
+    }
+
+    .pulse-heart {
+      animation: heartPulse 2s ease-in-out infinite;
+    }
+
+    /* Mochi Wish Cards Pop-in */
+    @keyframes mochiFloat {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(var(--rot, 0deg));
+      }
+
+      50% {
+        transform: translateY(-6px) rotate(var(--rot, 0deg));
+      }
+    }
+
+    .mochi-card {
+      opacity: 0;
+      transform: translateY(20px) scale(0.88);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mochi-card.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: mochiFloat 4s ease-in-out infinite;
+    }
+
+    /* Primary Buttons */
+    .btn-crimson {
+      background: linear-gradient(135deg, #c9333e 0%, #9f1d28 100%);
+      color: var(--cream);
+      box-shadow: 0 8px 22px rgba(159, 29, 40, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-crimson:active {
+      transform: scale(0.96);
+    }
+
+    .btn-cream {
+      background: var(--cream);
+      color: #4a0e16;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-cream:active {
+      transform: scale(0.96);
+    }
+
+    /* Subtle Equalizer Bars for Active Song */
+    @keyframes eqBar {
+
+      0%,
+      100% {
+        height: 4px;
+      }
+
+      50% {
+        height: 13px;
+      }
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 2px;
+      background: #f48ca3;
+      animation: eqBar 0.8s ease-in-out infinite;
+    }
+
+    .eq-bar:nth-child(2) {
+      animation-delay: 0.2s;
+      animation-duration: 0.65s;
+    }
+
+    .eq-bar:nth-child(3) {
+      animation-delay: 0.4s;
+      animation-duration: 0.9s;
+    }
+
+    /* In-Viewport Invisible YouTube Player Host (browsers throttle off-screen/0x0 iframes) */
+    #yt-player-host {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 220px;
+      height: 124px;
+      opacity: 0.001;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    /* Subtle Auto-Dismissing Audio Diagnostic Toast */
+    .audio-toast {
+      position: absolute;
+      bottom: 74px;
+      left: 16px;
+      right: 16px;
+      z-index: 60;
+      background: rgba(24, 2, 5, 0.92);
+      border: 1px solid rgba(244, 140, 163, 0.35);
+      color: #fdf6ec;
+      font-size: 11px;
+      line-height: 1.45;
+      padding: 10px 14px;
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .audio-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Off-screen Dual YouTube IFrame Player Containers (persist across all screens) -->
+  <div id="yt-player-host" aria-hidden="true">
+    <div id="yt-bg-player"></div>
+    <div id="yt-oursong-player"></div>
+  </div>
+
+  <div class="app-viewport">
+    <div class="app-shell" id="app-shell">
+      <!-- Ambient Floating Sparkles & Vignette -->
+      <div class="particles-layer" id="particles-layer"></div>
+      <div class="vignette"></div>
+
+      <!-- Top-Right Minimal Mute / Play Toggle Button -->
+      <button id="top-music-toggle-btn" onclick="toggleBgMusicPlayback()" title="Play / Pause Background Music"
+        class="absolute top-4 right-4 z-30 h-9 px-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md flex items-center justify-center gap-1.5 text-[#fdf6ec]/85 transition active:scale-95">
+        <div id="top-music-eq" class="hidden items-end gap-[2px] h-3">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+        <svg id="top-music-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </button>
+
+      <!-- =========================================================
+           SCREEN 1: COVER SCREEN (VINYL RECORD)
+      ========================================================== -->
+      <section id="screen-cover" class="screen active justify-center">
+        <div class="flex flex-col items-center justify-center w-full my-auto py-2">
+          <!-- Vinyl + Curved Text Group with Proper Vertical Sizing -->
+          <div class="flex flex-col items-center justify-center w-full">
+            <!-- Curved SVG Text Top -->
+            <svg viewBox="0 -35 300 64" class="w-72 -mb-3 overflow-visible shrink-0">
+              <defs>
+                <path id="curveTop" d="M 30,58 A 125,125 0 0,1 270,58" />
+              </defs>
+              <text fill="#e7c39c" font-family="'Playfair Display', serif" font-style="italic" font-size="22"
+                letter-spacing="1.5">
+                <textPath href="#curveTop" startOffset="50%" text-anchor="middle" id="cover-top-text">
+                  our 2026 recap
+                </textPath>
+              </text>
+            </svg>
+
+            <!-- Vinyl Record + Tonearm -->
+            <div class="relative flex items-center justify-center my-1 shrink-0">
+              <div class="vinyl-disc" id="cover-vinyl">
+                <!-- Center Cream Label -->
+                <div
+                  class="w-24 h-24 rounded-full bg-[#fdf6ec] shadow-inner flex flex-col items-center justify-center text-center px-2 border-4 border-[#d9a87e]/40 relative">
+                  <span class="font-serif-romantic italic text-[#7a1622] text-sm font-semibold leading-tight"
+                    id="vinyl-couple-names">
+                    Soham &amp; Riya
+                  </span>
+                  <div class="w-2.5 h-2.5 rounded-full bg-[#2b060b] mt-1.5 shadow-inner"></div>
+                </div>
+              </div>
+
+              <!-- Silver Tonearm SVG -->
+              <svg class="absolute -top-3 -right-5 w-24 h-36 pointer-events-none drop-shadow-lg" viewBox="0 0 100 150"
+                fill="none">
+                <circle cx="72" cy="24" r="14" fill="#d4d4d8" stroke="#71717a" stroke-width="2" />
+                <circle cx="72" cy="24" r="6" fill="#52525b" />
+                <path d="M72 24 L54 96 L36 116" stroke="#e4e4e7" stroke-width="4.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <rect x="27" y="110" width="13" height="20" rx="2" transform="rotate(38 27 110)" fill="#a1a1aa"
+                  stroke="#3f3f46" stroke-width="1.5" />
+              </svg>
+            </div>
+
+            <!-- Curved SVG Text Bottom (Generous viewBox height so arc never overflows) -->
+            <svg viewBox="0 35 300 94" class="w-72 -mt-2 overflow-visible shrink-0">
+              <defs>
+                <path id="curveBottom" d="M 28,16 A 128,128 0 0,0 272,16" />
+              </defs>
+              <text fill="#f48ca3" font-family="'Playfair Display', serif" font-style="italic" font-size="16"
+                letter-spacing="0.8">
+                <textPath href="#curveBottom" startOffset="50%" text-anchor="middle">
+                  these memories make me smile
+                </textPath>
+              </text>
+            </svg>
+          </div>
+
+          <!-- Start CTA Button (Cleanly separated from curved text and bottom pill) -->
+          <button id="start-recap-btn"
+            class="btn-cream mt-7 px-8 py-3.5 rounded-full font-ui text-sm font-medium tracking-wide flex items-center gap-2 shrink-0">
+            <span>Start our recap</span>
+            <span class="text-base">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 2: HUB SCREEN ("Pick a surprise")
+      ========================================================== -->
+      <section id="screen-hub" class="screen justify-center">
+        <div class="w-full flex flex-col items-center my-auto">
+          <p id="hub-eyebrow" class="text-[10px] uppercase tracking-[0.24em] text-[#e7c39c]/80 mb-2">
+            THREE THINGS FROM OUR YEAR
+          </p>
+          <h1 id="hub-heading" class="font-serif-romantic text-3xl text-[#fdf6ec] text-center mb-10">
+            Pick a <span class="italic text-[#f48ca3]">surprise</span>
+          </h1>
+
+          <!-- Three Tactile Illustrated Gift Cards -->
+          <div class="grid grid-cols-3 gap-3 w-full max-w-[350px] mb-8">
+            <!-- Gift 1: Camera -->
+            <button onclick="openSurprise('memories')" class="gift-card flex flex-col items-center text-center group"
+              id="hub-card-memories">
+              <div class="w-20 h-20 flex items-center justify-center mb-2">
+                <!-- Retro Camera SVG -->
+                <svg viewBox="0 0 80 68" class="w-16 h-16 drop-shadow-lg">
+                  <rect x="6" y="16" width="68" height="44" rx="10" fill="#e56b6f" />
+                  <rect x="6" y="26" width="68" height="24" fill="#c94a52" />
+                  <rect x="14" y="10" width="16" height="8" rx="3" fill="#fdf6ec" />
+                  <circle cx="62" cy="23" r="3" fill="#fdf6ec" />
+                  <circle cx="40" cy="38" r="14" fill="#fdf6ec" />
+                  <circle cx="40" cy="38" r="10" fill="#3a1017" />
+                  <circle cx="40" cy="38" r="5" fill="#7a202d" />
+                  <circle cx="43" cy="35" r="2" fill="#ffffff" opacity="0.8" />
+                </svg>
+              </div>
+              <span class="font-handwritten text-lg text-[#fdf6ec] leading-tight">1. the<br>memories</span>
+              <span id="status-memories" class="text-[10px] text-[#f48ca3] mt-1 h-4 opacity-0 transition-opacity">✓
+                opened</span>
+            </button>
+
+            <!-- Gift 2: Cassette -->
+            <button onclick="openSurprise('song')" class="gift-card flex flex-col items-center text-center group"
+              id="hub-card-song">
+              <div class="w-20 h-20 flex items-center justify-center mb-2">
+                <!-- Cassette Tape SVG -->
+                <svg viewBox="0 0 80 64" class="w-16 h-16 drop-shadow-lg">
+                  <rect x="6" y="12" width="68" height="42" rx="7" fill="#d97b7b" />
+                  <rect x="12" y="18" width="56" height="22" rx="3" fill="#fdf6ec" />
+                  <rect x="20" y="24" width="40" height="10" rx="4" fill="#4a121a" />
+                  <circle cx="27" cy="29" r="3.5" fill="#fdf6ec" />
+                  <circle cx="53" cy="29" r="3.5" fill="#fdf6ec" />
+                  <path d="M22 54 L26 46 L54 46 L58 54 Z" fill="#9c3d45" />
+                </svg>
+              </div>
+              <span class="font-handwritten text-lg text-[#fdf6ec] leading-tight">2. our song</span>
+              <span id="status-song" class="text-[10px] text-[#f48ca3] mt-1 h-4 opacity-0 transition-opacity">✓
+                opened</span>
+            </button>
+
+            <!-- Gift 3: Envelope -->
+            <button onclick="openSurprise('letter')" class="gift-card flex flex-col items-center text-center group"
+              id="hub-card-letter">
+              <div class="w-20 h-20 flex items-center justify-center mb-2">
+                <!-- Sealed Envelope SVG -->
+                <svg viewBox="0 0 80 64" class="w-16 h-16 drop-shadow-lg">
+                  <rect x="8" y="14" width="64" height="40" rx="6" fill="#f7e6d4" />
+                  <path d="M8 18 L40 38 L72 18" fill="none" stroke="#d8b99e" stroke-width="2.5" />
+                  <path d="M8 52 L30 34 M72 52 L50 34" stroke="#e4cbb5" stroke-width="2" />
+                  <circle cx="40" cy="36" r="7" fill="#c92a35" />
+                  <path
+                    d="M40 39.5 C40 39.5 36.5 37 36.5 34.8 C36.5 33.6 37.5 32.8 38.5 32.8 C39.3 32.8 39.8 33.3 40 33.8 C40.2 33.3 40.7 32.8 41.5 32.8 C42.5 32.8 43.5 33.6 43.5 34.8 C43.5 37 40 39.5 40 39.5 Z"
+                    fill="#fdf6ec" />
+                </svg>
+              </div>
+              <span class="font-handwritten text-lg text-[#fdf6ec] leading-tight">3. a message<br>for you</span>
+              <span id="status-letter" class="text-[10px] text-[#f48ca3] mt-1 h-4 opacity-0 transition-opacity">✓
+                opened</span>
+            </button>
+          </div>
+
+          <!-- Progress Counter (shown until all 3 opened) -->
+          <p id="hub-counter" class="text-xs tracking-widest text-[#fdf6ec]/55">
+            0 of 3 opened
+          </p>
+
+          <!-- Animated Pixel Art Heart (appears when all 3 are opened) -->
+          <div id="hub-heart-unlock" class="hidden flex-col items-center mt-2">
+            <button onclick="goToScreen('wishes-intro')" class="flex flex-col items-center group focus:outline-none">
+              <div id="hub-pixel-heart" class="pixel-heart-grid pulse-heart mb-3"></div>
+              <span id="hub-heart-label"
+                class="font-handwritten text-xl text-[#f48ca3] opacity-0 transition-opacity duration-500">
+                full of love
+              </span>
+              <span
+                class="text-[11px] uppercase tracking-[0.2em] text-[#fdf6ec]/75 mt-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15">
+                Tap to continue →
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 3: SURPRISE 1 — MEMORIES (POLAROIDS)
+      ========================================================== -->
+      <section id="screen-memories" class="screen">
+        <div class="text-center w-full">
+          <p class="text-[10px] uppercase tracking-[0.24em] text-[#e7c39c]/80 mb-1.5">
+            THE MEMORIES · <span class="js-year">2026</span>
+          </p>
+          <h2 class="font-serif-romantic text-2xl text-[#fdf6ec]">
+            Our most <span class="italic text-[#f48ca3]">precious</span> moments
+          </h2>
+        </div>
+
+        <!-- Scattered Polaroid Stack -->
+        <div id="polaroid-stage"
+          class="relative w-full max-w-[340px] h-[360px] my-auto flex items-center justify-center">
+          <!-- Rendered dynamically from CONFIG.polaroids -->
+        </div>
+
+        <div class="w-full flex flex-col items-center gap-4">
+          <p class="text-xs text-[#fdf6ec]/65"> Tap any photo to see it up close</p>
+          <div class="flex items-center gap-3">
+            <button onclick="goToScreen('hub')"
+              class="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#fdf6ec] active:scale-95 transition">
+              ←
+            </button>
+            <button onclick="goToScreen('hub')"
+              class="btn-crimson px-6 py-2.5 rounded-full text-xs font-medium tracking-wide">
+              Back to surprises ✓
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Polaroid Lightbox Modal -->
+      <div id="polaroid-lightbox" onclick="closePolaroidLightbox()"
+        class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-6">
+        <div class="flex flex-col items-center max-w-[320px] w-full animate-fade"
+          onclick="event.stopPropagation(); closePolaroidLightbox();">
+          <div class="bg-[#fdfaf5] p-3 pb-10 rounded-md shadow-2xl w-full transform -rotate-1">
+            <div id="lightbox-photo-container" class="w-full aspect-[4/5] rounded-sm overflow-hidden"></div>
+          </div>
+          <p id="lightbox-no" class="text-[11px] uppercase tracking-[0.22em] text-[#e7c39c] mt-5">No. 1</p>
+          <p id="lightbox-caption" class="font-handwritten text-2xl text-[#fdf6ec] mt-1 text-center">Café, as usual</p>
+          <p class="text-[11px] text-[#fdf6ec]/50 mt-4">tap to put it back</p>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SCREEN 4: SURPRISE 2 — OUR SONG
+      ========================================================== -->
+      <section id="screen-song" class="screen">
+        <div class="text-center w-full">
+          <p class="text-[10px] uppercase tracking-[0.24em] text-[#e7c39c]/80 mb-1.5">
+            OUR SONG · <span class="js-year">2026</span>
+          </p>
+          <h2 class="font-serif-romantic text-2xl text-[#fdf6ec]">
+            Our song of <span class="italic text-[#f48ca3] js-year">2026</span>
+          </h2>
+          <p class="text-xs text-[#fdf6ec]/60 mt-1">The one we played the most this year</p>
+        </div>
+
+        <!-- Translucent Rose-Burgundy Music Card -->
+        <div
+          class="w-full max-w-[310px] my-auto bg-white/[0.07] border border-white/15 backdrop-blur-md rounded-2xl p-5 shadow-2xl relative">
+          <!-- Album Cover + Spinning CD Overlay -->
+          <div class="relative w-full aspect-square mb-5 flex items-center justify-center">
+            <!-- Spinning Translucent CD behind/peeking right -->
+            <div id="song-cd-disc"
+              class="w-40 h-40 rounded-full border border-white/25 bg-gradient-to-tr from-white/10 via-[#f48ca3]/20 to-white/25 absolute -right-4 bottom-2 pointer-events-none flex items-center justify-center spinning-paused"
+              style="animation: spinSlow 10s linear infinite;">
+              <div class="w-10 h-10 rounded-full bg-[#2b060b] border border-white/20"></div>
+            </div>
+
+            <!-- Blank Square Album Art Container -->
+            <div id="song-album-art" class="relative z-10 w-full h-full rounded-xl overflow-hidden shadow-xl">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Center Play/Pause Overlay Button (Controls Our Song of 2026) -->
+            <button id="song-card-play-btn" onclick="toggleOurSongPlayback()" title="Play / Pause Our Song of 2026"
+              class="absolute z-20 w-13 h-13 w-[52px] h-[52px] rounded-full bg-[#fdf6ec]/95 text-[#5c111b] shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition border border-white/40">
+              <svg id="song-card-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Track Info, Equalizer Indicator & Heart Toggle -->
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <h3 id="song-title-el" class="font-serif-romantic text-xl text-[#fdf6ec] truncate">Lover</h3>
+                <div id="oursong-eq" class="hidden items-end gap-[2px] h-3.5 shrink-0">
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                </div>
+              </div>
+              <p id="song-artist-el" class="text-xs text-[#fdf6ec]/65 truncate">Taylor Swift ft. Shawn Mendes</p>
+            </div>
+            <button id="song-heart-btn" onclick="toggleSongHeart()"
+              class="w-10 h-10 rounded-full flex items-center justify-center text-[#fdf6ec]/70 hover:text-[#f48ca3] active:scale-90 transition shrink-0">
+              <svg id="song-heart-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                </path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Inline Official Embed Container (Auto-shown for Spotify / Apple Music links) -->
+          <div id="song-inline-embed" class="hidden mt-3.5 w-full overflow-hidden rounded-xl"></div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="goToScreen('hub')"
+            class="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#fdf6ec] active:scale-95 transition">
+            ←
+          </button>
+          <button onclick="goToScreen('hub')"
+            class="btn-crimson px-6 py-2.5 rounded-full text-xs font-medium tracking-wide">
+            Back to surprises ✓
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 5: SURPRISE 3A — WORDS I MEANT TO SAY (ENVELOPE & LETTER)
+      ========================================================== -->
+      <section id="screen-letter" class="screen">
+        <div class="text-center w-full">
+          <p class="text-[10px] uppercase tracking-[0.24em] text-[#e7c39c]/80 mb-1.5">
+            A MESSAGE FOR YOU · IN WORDS
+          </p>
+          <h2 class="font-serif-romantic text-2xl text-[#fdf6ec]">
+            Words I <span class="italic text-[#f48ca3]">meant</span> to say
+          </h2>
+        </div>
+
+        <!-- Stage: Envelope -> Letter -->
+        <div class="w-full max-w-[330px] my-auto flex flex-col items-center justify-center min-h-[340px]">
+          <!-- Wax-Sealed Envelope -->
+          <div id="envelope-container" onclick="openEnvelope()"
+            class="envelope-wrapper w-[260px] flex flex-col items-center">
+            <div class="relative w-[260px] h-[180px] bg-[#f6eadc] rounded-md shadow-2xl overflow-visible">
+              <!-- Envelope Flap -->
+              <div class="envelope-flap absolute top-0 left-0 right-0 h-[100px] z-20">
+                <svg viewBox="0 0 260 105" class="w-full h-full drop-shadow-sm">
+                  <polygon points="0,0 260,0 130,100" fill="#fdf6ec" stroke="#e3d0bc" stroke-width="1" />
+                </svg>
+                <!-- Initial "S" on flap -->
+                <span id="envelope-initial"
+                  class="absolute top-6 left-1/2 -translate-x-1/2 font-serif-romantic italic text-2xl text-[#9f1d28]">S</span>
+              </div>
+
+              <!-- Envelope Body Lines -->
+              <svg viewBox="0 0 260 180" class="absolute inset-0 w-full h-full z-10 pointer-events-none">
+                <line x1="0" y1="180" x2="105" y2="95" stroke="#e3d0bc" stroke-width="1" />
+                <line x1="260" y1="180" x2="155" y2="95" stroke="#e3d0bc" stroke-width="1" />
+              </svg>
+
+              <!-- 3D Red Wax Seal -->
+              <div
+                class="wax-seal absolute left-1/2 top-[88px] -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full z-30 flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#fdf6ec" opacity="0.9">
+                  <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </div>
+            </div>
+            <p class="text-xs text-[#fdf6ec]/65 mt-5">Tap the wax seal to open</p>
+          </div>
+
+          <!-- Parchment Letter Card (Hidden until envelope opens) -->
+          <div id="letter-card"
+            class="hidden parchment-paper w-full rounded-lg p-6 relative transition-all duration-500">
+            <div class="border-b border-[#3a1a1f]/15 pb-3 mb-4">
+              <h3 class="font-serif-romantic italic text-xl text-[#8c1d28]">From the Heart</h3>
+              <div class="flex justify-between text-[10px] uppercase tracking-[0.18em] text-[#3a1a1f]/60 mt-1.5">
+                <span>TO: <strong id="letter-to-name">RIYA</strong></span>
+                <span>FROM: <strong id="letter-from-name">SOHAM</strong></span>
+              </div>
+            </div>
+
+            <p id="letter-typewriter" class="font-handwritten text-[22px] leading-[28px] text-[#3a1a1f] min-h-[168px]">
+            </p>
+
+            <!-- Small Red Heart Seal in Bottom Right -->
+            <div class="flex justify-end mt-3">
+              <div class="w-7 h-7 rounded-full bg-[#b31b1b] shadow flex items-center justify-center">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fdf6ec">
+                  <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="goToScreen('hub')"
+            class="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#fdf6ec] active:scale-95 transition">
+            ←
+          </button>
+          <button onclick="goToScreen('camera')"
+            class="btn-crimson px-8 py-2.5 rounded-full text-xs font-medium tracking-wide">
+            Next
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 6: SURPRISE 3B — RETRO DIGITAL CAMERA ROLL
+      ========================================================== -->
+      <section id="screen-camera" class="screen">
+        <div class="text-center w-full">
+          <p class="text-[10px] uppercase tracking-[0.24em] text-[#e7c39c]/80 mb-1.5">
+            A MESSAGE FOR YOU · IN PHOTOS
+          </p>
+          <h2 class="font-serif-romantic text-2xl text-[#fdf6ec]">
+            Moments I never<br>want to <span class="italic text-[#f48ca3]">forget</span>
+          </h2>
+        </div>
+
+        <!-- Retro Red-Pink Point-and-Shoot Camera -->
+        <div class="relative w-full max-w-[335px] my-auto">
+          <!-- Cute White Ribbon Bow on Top-Left -->
+          <svg class="absolute -top-6 -left-2 w-14 h-12 z-20 drop-shadow" viewBox="0 0 60 48" fill="none">
+            <path d="M30 24 C18 10, 6 16, 12 28 C16 34, 24 28, 30 24 Z" fill="#fdf6ec" />
+            <path d="M30 24 C42 10, 54 16, 48 28 C44 34, 36 28, 30 24 Z" fill="#fdf6ec" />
+            <path d="M27 25 L16 42 M33 25 L44 42" stroke="#fdf6ec" stroke-width="4" stroke-linecap="round" />
+            <circle cx="30" cy="24" r="4.5" fill="#f48ca3" />
+          </svg>
+
+          <!-- Camera Body -->
+          <div
+            class="bg-gradient-to-br from-[#d94d5c] via-[#b83242] to-[#8f1f2d] rounded-[24px] p-4 shadow-2xl border border-white/20 flex items-center gap-3">
+            <!-- Dark LCD Screen -->
+            <div onclick="advanceCameraRoll()"
+              class="flex-1 aspect-[4/3] bg-[#140709] rounded-xl border-2 border-[#2a0e13] overflow-hidden relative cursor-pointer shadow-inner flex items-center justify-center">
+              <!-- Dynamic Camera LCD Content -->
+              <div id="camera-lcd-content" class="w-full h-full flex flex-col items-center justify-center relative">
+              </div>
+            </div>
+
+            <!-- Right Controls Column -->
+            <div class="w-12 flex flex-col items-center justify-between h-36 py-1">
+              <div class="px-1.5 py-0.5 rounded bg-black/25 text-[8px] font-mono text-[#fdf6ec]/80 tracking-wider">W/T
+              </div>
+
+              <!-- Tactile Circular Next/Shutter Button -->
+              <button onclick="advanceCameraRoll()" title="Next photo"
+                class="w-11 h-11 rounded-full bg-[#fdf6ec] text-[#8f1f2d] shadow-md border-2 border-[#f48ca3] flex items-center justify-center active:scale-90 transition font-bold text-sm">
+                ›
+              </button>
+
+              <div class="px-1.5 py-0.5 rounded bg-black/25 text-[7px] font-mono text-[#fdf6ec]/75">MENU</div>
+            </div>
+          </div>
+
+          <p class="text-center text-xs text-[#fdf6ec]/60 mt-4">Tap the screen or › button to flip through</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="goToScreen('letter')"
+            class="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#fdf6ec] active:scale-95 transition">
+            ←
+          </button>
+          <button onclick="goToScreen('hub')"
+            class="btn-crimson px-6 py-2.5 rounded-full text-xs font-medium tracking-wide">
+            Back to surprises ✓
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 7: WISHES INTRO ("I made a wish")
+      ========================================================== -->
+      <section id="screen-wishes-intro" class="screen justify-center">
+        <div class="flex flex-col items-center text-center my-auto">
+          <p class="text-[10px] uppercase tracking-[0.24em] text-[#e7c39c]/80 mb-2">
+            OUR <span class="js-year">2026</span>
+          </p>
+          <h2 class="font-serif-romantic text-3xl text-[#fdf6ec]">
+            I made a <span class="italic text-[#f48ca3]">wish</span>
+          </h2>
+          <p class="text-xs text-[#fdf6ec]/65 mt-2 mb-12">
+            Three wishes for our <span class="js-next-year">2027</span>
+          </p>
+
+          <!-- Large Pulsing Pixel Art Heart -->
+          <button onclick="goToScreen('wishes-final')" class="focus:outline-none group">
+            <div id="intro-pixel-heart" class="pixel-heart-grid large pulse-heart"></div>
+          </button>
+
+          <p class="font-handwritten text-xl text-[#fdf6ec]/80 mt-10">
+            Tap the heart to open them
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 8: FINAL SCREEN ("Here's to 2027")
+      ========================================================== -->
+      <section id="screen-wishes-final" class="screen">
+        <div class="text-center w-full">
+          <h2 class="font-serif-romantic text-3xl text-[#fdf6ec]">
+            Here's to <span class="italic text-[#f48ca3] js-next-year">2027</span>
+          </h2>
+          <p class="font-handwritten text-xl text-[#e7c39c] mt-1">My wishes for us</p>
+        </div>
+
+        <!-- Three Floating Mochi Character Wish Cards -->
+        <div id="mochi-wishes-container" class="w-full max-w-[330px] my-auto flex flex-col items-center gap-4">
+          <!-- Rendered dynamically from CONFIG.wishes -->
+        </div>
+
+        <!-- Glowing Heart + Signature + Replay -->
+        <div class="flex flex-col items-center gap-2 mt-2">
+          <div
+            class="w-8 h-8 rounded-full bg-[#f48ca3]/20 flex items-center justify-center shadow-[0_0_20px_rgba(244,140,163,0.65)]">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#f48ca3">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+          <p id="final-signature" class="font-serif-romantic italic text-base text-[#fdf6ec]">Soham &amp; Riya</p>
+          <button onclick="replayRecap()"
+            class="text-[11px] uppercase tracking-[0.2em] text-[#fdf6ec]/50 hover:text-[#fdf6ec]/90 underline underline-offset-4 mt-1">
+            Replay recap
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           FLOATING BOTTOM PLAY / PAUSE PILL BUTTON (PERSISTENT)
+      ========================================================== -->
+      <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+        <button id="floating-music-btn" onclick="toggleBgMusicPlayback()" title="Play / Pause Background Song"
+          class="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md flex items-center justify-center text-[#fdf6ec] shadow-lg active:scale-90 transition">
+          <!-- Pause / Play SVG swapped dynamically -->
+          <svg id="floating-music-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- =========================================================
+           UNOBTRUSIVE EMBED DRAWER (FOR SPOTIFY / APPLE MUSIC / SOUNDCLOUD)
+      ========================================================== -->
+      <div id="embed-drawer"
+        class="absolute inset-x-4 bottom-20 z-40 hidden flex-col bg-[#24060b]/95 border border-white/15 backdrop-blur-xl rounded-2xl p-3 shadow-2xl">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span id="embed-drawer-label" class="text-[11px] uppercase tracking-[0.16em] text-[#e7c39c]">Now
+            Playing</span>
+          <button onclick="closeEmbedDrawer()"
+            class="text-xs px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-[#fdf6ec]/80 transition">
+            Close ✕
+          </button>
+        </div>
+        <div id="embed-drawer-body" class="w-full overflow-hidden rounded-xl"></div>
+      </div>
+
+      <!-- Subtle Diagnostic Toast for Audio / Embedding Issues -->
+      <div id="audio-toast" class="audio-toast" role="status" aria-live="polite"></div>
+
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       EASY-TO-EDIT CONFIGURATION
+       Supports:
+         - Local/direct audio files (.mp3, .m4a, .wav, .ogg) -> 100% reliable everywhere
+         - YouTube & YouTube Music links (watch?v=, youtu.be/, shorts/, music.youtube.com)
+         - Spotify & Apple Music links (renders official compact player)
+       (Photo slots are kept BLANK "" so clean placeholders appear until added.)
+    ========================================================================= */
+    const CONFIG = {
+      coupleNames: "Soham & Riya",
+      toName: "RIYA",
+      fromName: "SOHAM",
+      year: "2026",
+      nextYear: "2027",
+
+      // >>> PASTE YOUR SONG LINKS HERE <<<
+      // 1. Continuous Background Music (loops softly across all screens)
+      backgroundMusic: {
+        url: "https://music.youtube.com/watch?v=QN507xqvG0w&si=szCa3y7WHiEIgqoT&drli=1",        // <-- Paste YouTube, YouTube Music, Spotify, Apple Music, or .mp3 URL here
+        audioFile: "",  // <-- OR paste a local audio file path here (e.g., "bg.mp3")
+        startSeconds: 0,
+        volume: 0.45    // 0.0 to 1.0 (45% volume)
+      },
+
+      // >>> PASTE YOUR SONG LINKS HERE <<<
+      // 2. Separate Song specifically for the "Our song of 2026" card
+      //    Album art auto-loads from the URL if albumCoverImage is left blank!
+      ourSong: {
+        title: "Lover",
+        artist: "Taylor Swift ft. Shawn Mendes",
+        url: "https://music.youtube.com/watch?v=X8TXVhLiBeU&si=A5CwnrTDhLa4LLjj&drli=1",             // <-- Paste a DIFFERENT YouTube, Spotify, Apple Music, or .mp3 URL here
+        audioFile: "",       // <-- OR paste a local audio file path here (e.g., "lover.mp3")
+        albumCoverImage: "", // <-- Leave blank "" to auto-load official cover art from url
+        startSeconds: 0,
+        volume: 0.85         // 0.0 to 1.0 (85% volume)
+      },
+
+      // Surprise 1: Polaroids (3 memories)
+      polaroids: [
+        {
+          no: "01",
+          caption: "Our first trip✨",
+          date: "May 2026",
+          image: "Daman 1.jpeg" // <-- Add your photo path here later, e.g., "images/trip.jpg"
+        },
+        {
+          no: "02",
+          caption: "Café, as usual🔥",
+          date: "Sept 2026",
+          image: "date 1.jpeg" // <-- Add your photo path here later
+        },
+        {
+          no: "03",
+          caption: "My Cute little Baby💕",
+          date: "March 2026",
+          image: "cute.jpeg" // <-- Add your photo path here later
+        }
+      ],
+
+      // Surprise 3A: Handwritten Letter
+      letterText: "You stole my hoodie, my fries and somehow my whole heart. 2026 was bad movies, long calls and me pretending I wasn't waiting for your text. Best year yet. Same time next year? I'll bring the snacks, you bring the chaos.",
+
+      // Surprise 3B: Retro Camera Roll (5 photos)
+      cameraRoll: [
+        { image: "roll 1.jpeg", caption: "Memory 01", date: "SEPT 2026", position: "0% 0%" },
+        { image: "roll 3.jpeg", caption: "Memory 02", date: "MAR 2026", position: "50% 50%" },
+        { image: "Daman 2.jpeg", caption: "Memory 03", date: "JUN 2026", position: "center center" },
+        { image: "baby.jpeg", caption: "Memory 04", date: "NOV 2026", position: "50% 80%" },
+        { image: "", caption: "Memory 05", date: "DEC 2026", position: "center center" }
+      ],
+
+      // Final Screen: Three Wishes
+      wishes: [
+        "celebrating every tiny victory",
+        "more blurry selfies",
+        "more spontaneous adventures"
+      ]
+    };
+
+    /* =========================================================================
+       APP STATE
+    ========================================================================= */
+    const state = {
+      currentScreen: 'cover',
+      openedSurprises: { memories: false, song: false, letter: false },
+      envelopeOpened: false,
+      letterTyped: false,
+      cameraIndex: -1,
+      songHearted: false,
+      hubHeartAnimated: false,
+      audioUnlocked: false,
+
+      // Parsed Music Tracks
+      bgTrack: null,
+      ourSongTrack: null,
+
+      // Playback Engines (YouTube + HTML5 Audio + Embed Drawer)
+      ytBgPlayer: null,
+      ytBgReady: false,
+      ytOurSongPlayer: null,
+      ytOurSongReady: false,
+      bgAudio: null,
+      ourSongAudio: null,
+
+      bgPlaying: false,
+      bgPendingPlay: false,
+      bgWasPlayingBeforeOurSong: false,
+
+      ourSongPlaying: false,
+      ourSongPendingPlay: false,
+      embedDrawerMode: null, // 'bg' | 'oursong' | null
+      toastTimer: null
+    };
+
+    /* =========================================================================
+       DIAGNOSTIC TOAST HELPER
+    ========================================================================= */
+    function showAudioToast(message, durationMs = 5500) {
+      const toast = document.getElementById('audio-toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      if (state.toastTimer) clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, durationMs);
+    }
+
+    function normalizeVolume01(vol, fallback) {
+      if (typeof vol !== 'number' || Number.isNaN(vol)) return fallback;
+      return vol > 1 ? Math.min(1, vol / 100) : Math.max(0, Math.min(1, vol));
+    }
+
+    function normalizeVolume100(vol, fallback) {
+      return Math.round(normalizeVolume01(vol, fallback) * 100);
+    }
+
+    function fadeAudioVolume(audioEl, targetVol, durationMs = 450, onDone = null) {
+      if (!audioEl) return;
+      const startVol = audioEl.volume;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / durationMs);
+        audioEl.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * progress));
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else if (onDone) {
+          onDone();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* =========================================================================
+       UNIVERSAL MULTI-PLATFORM MUSIC LINK PARSER
+       Supports: Local/Direct Audio, YouTube, YouTube Music, Spotify, Apple Music, SoundCloud
+    ========================================================================= */
+    function parseMusicSource(trackConfig) {
+      if (!trackConfig) return { platform: 'none', url: '' };
+      const localFile = (trackConfig.audioFile || '').trim();
+      if (localFile) {
+        return { platform: 'direct', url: localFile };
+      }
+      return parseMusicUrl(trackConfig.url);
+    }
+
+    function parseMusicUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') return { platform: 'none', url: '' };
+      const url = rawUrl.trim();
+      if (!url) return { platform: 'none', url: '' };
+
+      // 1. Direct / Local Audio Files (.mp3, .m4a, .wav, .ogg, .aac)
+      if (/\.(mp3|m4a|wav|ogg|aac)(\?.*)?$/i.test(url)) {
+        return { platform: 'direct', url };
+      }
+
+      // 2. YouTube / YouTube Music / Shorts / 11-char ID
+      if (/^[a-zA-Z0-9_-]{11}$/.test(url)) {
+        return { platform: 'youtube', id: url, url: `https://www.youtube.com/watch?v=${url}` };
+      }
+      const ytPatterns = [
+        /(?:youtube\.com\/watch\?.*v=|music\.youtube\.com\/watch\?.*v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+        /[?&]v=([a-zA-Z0-9_-]{11})/
+      ];
+      if (/youtu\.?be/i.test(url)) {
+        for (const regex of ytPatterns) {
+          const m = url.match(regex);
+          if (m && m[1]) {
+            return { platform: 'youtube', id: m[1], url };
+          }
+        }
+      }
+
+      // 3. Spotify (open.spotify.com/track|album|playlist/ID)
+      const spMatch = url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist)\/([a-zA-Z0-9]+)/i);
+      if (spMatch) {
+        return {
+          platform: 'spotify',
+          type: spMatch[1].toLowerCase(),
+          id: spMatch[2],
+          url,
+          embedUrl: `https://open.spotify.com/embed/${spMatch[1].toLowerCase()}/${spMatch[2]}?utm_source=generator&theme=0`
+        };
+      }
+
+      // 4. Apple Music (music.apple.com/...)
+      if (/music\.apple\.com/i.test(url)) {
+        const trackMatch = url.match(/[?&]i=(\d+)/);
+        const albumMatch = url.match(/\/album\/[^/]+\/(\d+)/) || url.match(/\/(\d+)(?:\?|$)/);
+        const lookupId = trackMatch ? trackMatch[1] : (albumMatch ? albumMatch[1] : null);
+        return {
+          platform: 'apple',
+          id: lookupId,
+          url,
+          embedUrl: url.replace('https://music.apple.com', 'https://embed.music.apple.com')
+        };
+      }
+
+      // 5. SoundCloud
+      if (/soundcloud\.com/i.test(url)) {
+        return {
+          platform: 'soundcloud',
+          url,
+          embedUrl: `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%23f48ca3&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`
+        };
+      }
+
+      return { platform: 'unknown', url };
+    }
+
+    /* =========================================================================
+       BULLETPROOF YOUTUBE IFRAME API LOADER (PROMISE / QUEUE)
+    ========================================================================= */
+    let ytApiPromise = null;
+
+    function loadYouTubeAPI() {
+      if (window.YT && window.YT.Player) {
+        return Promise.resolve(window.YT);
+      }
+      if (!ytApiPromise) {
+        ytApiPromise = new Promise((resolve) => {
+          const prevReady = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = function () {
+            if (typeof prevReady === 'function') prevReady();
+            resolve(window.YT);
+          };
+          if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+            const tag = document.createElement('script');
+            tag.src = 'https://www.youtube.com/iframe_api';
+            tag.async = true;
+            document.head.appendChild(tag);
+          }
+        });
+      }
+      return ytApiPromise;
+    }
+
+    function getSafeYtPlayerVars(videoId, startSeconds) {
+      const vars = {
+        autoplay: 0,
+        controls: 0,
+        disablekb: 1,
+        enablejsapi: 1,
+        fs: 0,
+        loop: 1,
+        modestbranding: 1,
+        playsinline: 1,
+        rel: 0,
+        start: startSeconds || 0,
+        playlist: videoId || ''
+      };
+      if (window.location.protocol.startsWith('http')) {
+        vars.origin = window.location.origin;
+      }
+      return vars;
+    }
+
+    function handleYouTubeError(errorCode, trackLabel) {
+      if (window.location.protocol === 'file:') {
+        showAudioToast(
+          `YouTube blocks playback on local file:// pages. Run via VS Code Live Server / GitHub Pages, or set audioFile: "song.mp3" in CONFIG.`,
+          7500
+        );
+        return;
+      }
+      if (errorCode === 101 || errorCode === 150 || errorCode === 153) {
+        showAudioToast(
+          `YouTube blocked embedding for "${trackLabel}" (Error ${errorCode}). Try a lyric-video YouTube link or a local .mp3 in CONFIG.`,
+          7000
+        );
+      } else if (errorCode === 100 || errorCode === 2) {
+        showAudioToast(
+          `"${trackLabel}" YouTube link is invalid or unavailable (Error ${errorCode}). Check the URL in CONFIG.`,
+          6000
+        );
+      } else {
+        showAudioToast(
+          `Could not play "${trackLabel}" from YouTube (Error ${errorCode}). Try another link or a local .mp3.`,
+          6000
+        );
+      }
+    }
+
+    function preInitYouTubePlayers() {
+      const needsYtBg = state.bgTrack && state.bgTrack.platform === 'youtube';
+      const needsYtOurSong = state.ourSongTrack && state.ourSongTrack.platform === 'youtube';
+      if (!needsYtBg && !needsYtOurSong) return;
+
+      loadYouTubeAPI().then((YT) => {
+        if (needsYtBg && !state.ytBgPlayer) {
+          state.ytBgPlayer = new YT.Player('yt-bg-player', {
+            height: '124',
+            width: '220',
+            videoId: state.bgTrack.id,
+            playerVars: getSafeYtPlayerVars(state.bgTrack.id, CONFIG.backgroundMusic.startSeconds),
+            events: {
+              onReady: () => {
+                state.ytBgReady = true;
+                try {
+                  state.ytBgPlayer.setVolume(normalizeVolume100(CONFIG.backgroundMusic.volume, 0.45));
+                  if (state.bgPendingPlay) {
+                    state.bgPendingPlay = false;
+                    state.ytBgPlayer.unMute();
+                    state.ytBgPlayer.playVideo();
+                  } else {
+                    // Attempt muted autoplay on load so first tap only needs synchronous unMute()
+                    state.ytBgPlayer.mute();
+                    state.ytBgPlayer.playVideo();
+                  }
+                } catch (e) { }
+              },
+              onStateChange: (event) => {
+                if (event.data === YT.PlayerState.PLAYING) {
+                  // Only mark as audibly playing if unmuted
+                  let isMuted = false;
+                  try { isMuted = state.ytBgPlayer.isMuted(); } catch (e) { }
+                  state.bgPlaying = !isMuted;
+                  updateMusicUI();
+                } else if (event.data === YT.PlayerState.PAUSED) {
+                  state.bgPlaying = false;
+                  updateMusicUI();
+                } else if (event.data === YT.PlayerState.ENDED) {
+                  try {
+                    state.ytBgPlayer.seekTo(CONFIG.backgroundMusic.startSeconds || 0);
+                    state.ytBgPlayer.playVideo();
+                  } catch (e) { }
+                }
+              },
+              onError: (event) => {
+                state.bgPlaying = false;
+                state.bgPendingPlay = false;
+                updateMusicUI();
+                handleYouTubeError(event.data, 'Background Music');
+              }
+            }
+          });
+        }
+
+        if (needsYtOurSong && !state.ytOurSongPlayer) {
+          state.ytOurSongPlayer = new YT.Player('yt-oursong-player', {
+            height: '124',
+            width: '220',
+            videoId: state.ourSongTrack.id,
+            playerVars: getSafeYtPlayerVars(state.ourSongTrack.id, CONFIG.ourSong.startSeconds),
+            events: {
+              onReady: () => {
+                state.ytOurSongReady = true;
+                try {
+                  state.ytOurSongPlayer.setVolume(normalizeVolume100(CONFIG.ourSong.volume, 0.85));
+                  if (state.ourSongPendingPlay) {
+                    state.ourSongPendingPlay = false;
+                    state.ytOurSongPlayer.unMute();
+                    state.ytOurSongPlayer.playVideo();
+                  }
+                } catch (e) { }
+              },
+              onStateChange: (event) => {
+                if (event.data === YT.PlayerState.PLAYING) {
+                  state.ourSongPlaying = true;
+                  updateMusicUI();
+                } else if (event.data === YT.PlayerState.PAUSED) {
+                  state.ourSongPlaying = false;
+                  updateMusicUI();
+                } else if (event.data === YT.PlayerState.ENDED) {
+                  try {
+                    state.ytOurSongPlayer.seekTo(CONFIG.ourSong.startSeconds || 0);
+                    state.ytOurSongPlayer.playVideo();
+                  } catch (e) { }
+                }
+              },
+              onError: (event) => {
+                state.ourSongPlaying = false;
+                state.ourSongPendingPlay = false;
+                updateMusicUI();
+                handleYouTubeError(event.data, CONFIG.ourSong.title || 'Our Song of 2026');
+              }
+            }
+          });
+        }
+      });
+    }
+
+    /* =========================================================================
+       UNIFIED PLAYBACK ENGINE (HTML5 AUDIO + YOUTUBE + SPOTIFY / APPLE EMBEDS)
+    ========================================================================= */
+    function initAllAudioPlayers() {
+      state.bgTrack = parseMusicSource(CONFIG.backgroundMusic);
+      state.ourSongTrack = parseMusicSource(CONFIG.ourSong);
+
+      // 1. Native HTML5 <audio> for local/direct files (100% reliable on file:// & mobile)
+      if (state.bgTrack.platform === 'direct') {
+        const audio = new Audio(state.bgTrack.url);
+        audio.preload = 'auto';
+        audio.loop = true;
+        audio.muted = true;
+        audio.volume = 0;
+        audio.addEventListener('play', () => {
+          if (!audio.muted) {
+            state.bgPlaying = true;
+            updateMusicUI();
+          }
+        });
+        audio.addEventListener('pause', () => {
+          state.bgPlaying = false;
+          updateMusicUI();
+        });
+        audio.addEventListener('error', () => {
+          showAudioToast(`Could not load background audio file "${state.bgTrack.url}". Check the filename/path in CONFIG.`);
+        });
+        state.bgAudio = audio;
+        // Attempt muted autoplay on load
+        audio.play().catch(() => { });
+      }
+
+      if (state.ourSongTrack.platform === 'direct') {
+        const audio = new Audio(state.ourSongTrack.url);
+        audio.preload = 'auto';
+        audio.loop = true;
+        audio.volume = normalizeVolume01(CONFIG.ourSong.volume, 0.85);
+        audio.addEventListener('play', () => {
+          state.ourSongPlaying = true;
+          updateMusicUI();
+        });
+        audio.addEventListener('pause', () => {
+          state.ourSongPlaying = false;
+          updateMusicUI();
+        });
+        audio.addEventListener('error', () => {
+          showAudioToast(`Could not load audio file "${state.ourSongTrack.url}". Check the filename/path in CONFIG.`);
+        });
+        state.ourSongAudio = audio;
+      }
+
+      // 2. Pre-initialize YouTube players immediately on page load
+      preInitYouTubePlayers();
+
+      // 3. If "Our song" is Spotify or Apple Music, mount its compact official embed inside the card
+      setupInlineOurSongEmbed();
+    }
+
+    function setupInlineOurSongEmbed() {
+      const container = document.getElementById('song-inline-embed');
+      const playBtn = document.getElementById('song-card-play-btn');
+      if (!container) return;
+
+      const track = state.ourSongTrack;
+      if (track && (track.platform === 'spotify' || track.platform === 'apple' || track.platform === 'soundcloud')) {
+        const height = track.platform === 'apple' ? '150' : (track.platform === 'spotify' ? '80' : '110');
+        container.innerHTML = `
+          <iframe
+            src="${track.embedUrl}"
+            width="100%"
+            height="${height}"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            style="border-radius: 12px;"
+          ></iframe>
+        `;
+        container.classList.remove('hidden');
+        if (playBtn) playBtn.classList.add('hidden');
+
+        // Pause background music when user taps into the Spotify/Apple Music iframe
+        window.addEventListener('blur', () => {
+          if (state.currentScreen === 'song' && document.activeElement && document.activeElement.tagName === 'IFRAME') {
+            if (state.bgPlaying) {
+              state.bgWasPlayingBeforeOurSong = true;
+              pauseBgMusic();
+            }
+            state.ourSongPlaying = true;
+            updateMusicUI();
+          }
+        });
+      } else {
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        if (playBtn) playBtn.classList.remove('hidden');
+      }
+    }
+
+    /* SYNCHRONOUS playBgMusic (no await / setTimeout so browser accepts user gesture) */
+    function playBgMusic() {
+      const track = state.bgTrack;
+      if (!track || track.platform === 'none') return;
+
+      if (track.platform === 'youtube') {
+        if (state.ytBgReady && state.ytBgPlayer) {
+          try {
+            state.ytBgPlayer.unMute();
+            state.ytBgPlayer.setVolume(normalizeVolume100(CONFIG.backgroundMusic.volume, 0.45));
+            state.ytBgPlayer.playVideo();
+            state.bgPlaying = true;
+            updateMusicUI();
+          } catch (e) { }
+        } else {
+          state.bgPendingPlay = true;
+        }
+      } else if (track.platform === 'direct' && state.bgAudio) {
+        const targetVol = normalizeVolume01(CONFIG.backgroundMusic.volume, 0.45);
+        state.bgAudio.muted = false;
+        const p = state.bgAudio.play();
+        if (p && typeof p.catch === 'function') p.catch(() => { });
+        fadeAudioVolume(state.bgAudio, targetVol, 500);
+        state.bgPlaying = true;
+        updateMusicUI();
+      } else if (track.platform === 'spotify' || track.platform === 'apple' || track.platform === 'soundcloud') {
+        openEmbedDrawer(track, 'bg');
+      }
+    }
+
+    function pauseBgMusic() {
+      const track = state.bgTrack;
+      if (!track) return;
+
+      if (track.platform === 'youtube' && state.ytBgReady && state.ytBgPlayer) {
+        try { state.ytBgPlayer.pauseVideo(); } catch (e) { }
+      } else if (track.platform === 'direct' && state.bgAudio) {
+        fadeAudioVolume(state.bgAudio, 0, 280, () => {
+          try { state.bgAudio.pause(); } catch (e) { }
+        });
+      } else if (state.embedDrawerMode === 'bg') {
+        closeEmbedDrawer();
+      }
+      state.bgPlaying = false;
+      updateMusicUI();
+    }
+
+    function toggleBgMusicPlayback() {
+      if (!state.bgTrack || state.bgTrack.platform === 'none') {
+        showAudioToast('Add a background music link or .mp3 file in CONFIG to enable music.');
+        return;
+      }
+      state.audioUnlocked = true;
+      if (state.bgPlaying) {
+        state.bgWasPlayingBeforeOurSong = false;
+        pauseBgMusic();
+      } else {
+        if (state.ourSongPlaying) stopOurSongAndResumeBg(false);
+        playBgMusic();
+      }
+    }
+
+    /* SYNCHRONOUS playOurSong (instantly pauses bg music & starts Our Song) */
+    function playOurSong() {
+      const track = state.ourSongTrack;
+      if (!track || track.platform === 'none') {
+        showAudioToast('Add a song link or .mp3 file to CONFIG.ourSong to play it here.');
+        return;
+      }
+
+      state.audioUnlocked = true;
+
+      // Synchronously pause background music while Our Song plays
+      if (state.bgPlaying) {
+        state.bgWasPlayingBeforeOurSong = true;
+        pauseBgMusic();
+      }
+
+      if (track.platform === 'youtube') {
+        if (state.ytOurSongReady && state.ytOurSongPlayer) {
+          try {
+            state.ytOurSongPlayer.unMute();
+            state.ytOurSongPlayer.setVolume(normalizeVolume100(CONFIG.ourSong.volume, 0.85));
+            state.ytOurSongPlayer.playVideo();
+            state.ourSongPlaying = true;
+            updateMusicUI();
+          } catch (e) { }
+        } else {
+          state.ourSongPendingPlay = true;
+        }
+      } else if (track.platform === 'direct' && state.ourSongAudio) {
+        const targetVol = normalizeVolume01(CONFIG.ourSong.volume, 0.85);
+        state.ourSongAudio.muted = false;
+        state.ourSongAudio.volume = 0;
+        const p = state.ourSongAudio.play();
+        if (p && typeof p.catch === 'function') p.catch(() => { });
+        fadeAudioVolume(state.ourSongAudio, targetVol, 350);
+        state.ourSongPlaying = true;
+        updateMusicUI();
+      } else if (track.platform === 'spotify' || track.platform === 'apple' || track.platform === 'soundcloud') {
+        // Inline embed is already mounted inside the card
+        state.ourSongPlaying = true;
+        updateMusicUI();
+      }
+    }
+
+    function stopOurSongAndResumeBg(shouldResumeBg = true) {
+      const track = state.ourSongTrack;
+      if (track) {
+        if (track.platform === 'youtube' && state.ytOurSongReady && state.ytOurSongPlayer) {
+          try { state.ytOurSongPlayer.pauseVideo(); } catch (e) { }
+        } else if (track.platform === 'direct' && state.ourSongAudio) {
+          fadeAudioVolume(state.ourSongAudio, 0, 250, () => {
+            try { state.ourSongAudio.pause(); } catch (e) { }
+          });
+        } else if (track.platform === 'spotify' || track.platform === 'apple' || track.platform === 'soundcloud') {
+          // Reload inline embed to stop playback when leaving the screen
+          if (state.currentScreen === 'song') setupInlineOurSongEmbed();
+        }
+      }
+      if (state.embedDrawerMode === 'oursong') {
+        closeEmbedDrawer(false);
+      }
+
+      state.ourSongPlaying = false;
+      if (shouldResumeBg && state.bgWasPlayingBeforeOurSong) {
+        state.bgWasPlayingBeforeOurSong = false;
+        playBgMusic();
+      }
+      updateMusicUI();
+    }
+
+    function toggleOurSongPlayback() {
+      if (!state.ourSongTrack || state.ourSongTrack.platform === 'none') {
+        showAudioToast('Add a song link or .mp3 file to CONFIG.ourSong to play it here.');
+        return;
+      }
+      if (state.ourSongPlaying) {
+        stopOurSongAndResumeBg(true);
+      } else {
+        playOurSong();
+      }
+    }
+
+    /* Sleek Embed Drawer for Spotify / Apple Music / SoundCloud */
+    function openEmbedDrawer(track, mode) {
+      const drawer = document.getElementById('embed-drawer');
+      const body = document.getElementById('embed-drawer-body');
+      const label = document.getElementById('embed-drawer-label');
+
+      state.embedDrawerMode = mode;
+      label.textContent = mode === 'oursong' ? `Our Song of ${CONFIG.year}` : 'Background Music';
+
+      const height = track.platform === 'apple' ? '150' : (track.platform === 'spotify' ? '80' : '120');
+      body.innerHTML = `
+        <iframe
+          src="${track.embedUrl}"
+          width="100%"
+          height="${height}"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          style="border-radius: 12px;"
+        ></iframe>
+      `;
+
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+
+      if (mode === 'oursong') state.ourSongPlaying = true;
+      if (mode === 'bg') state.bgPlaying = true;
+      updateMusicUI();
+    }
+
+    function closeEmbedDrawer(resumeBgIfOurSong = true) {
+      const drawer = document.getElementById('embed-drawer');
+      const body = document.getElementById('embed-drawer-body');
+      const wasMode = state.embedDrawerMode;
+
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+      body.innerHTML = '';
+      state.embedDrawerMode = null;
+
+      if (wasMode === 'oursong') {
+        state.ourSongPlaying = false;
+        if (resumeBgIfOurSong && state.bgWasPlayingBeforeOurSong) {
+          state.bgWasPlayingBeforeOurSong = false;
+          playBgMusic();
+        }
+      } else if (wasMode === 'bg') {
+        state.bgPlaying = false;
+      }
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      const pauseSvg = `<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>`;
+      const playSvg = `<path d="M8 5v14l11-7z"/>`;
+
+      const floatIcon = document.getElementById('floating-music-icon');
+      const cardIcon = document.getElementById('song-card-play-icon');
+      const topEq = document.getElementById('top-music-eq');
+      const vinyl = document.getElementById('cover-vinyl');
+      const cd = document.getElementById('song-cd-disc');
+      const eq = document.getElementById('oursong-eq');
+
+      const hasBg = state.bgTrack && state.bgTrack.platform !== 'none';
+
+      // Floating bottom button & Top-right equalizer reflect Background Music
+      if (floatIcon) floatIcon.innerHTML = state.bgPlaying ? pauseSvg : playSvg;
+      if (topEq) {
+        topEq.classList.toggle('hidden', !state.bgPlaying);
+        topEq.classList.toggle('flex', state.bgPlaying);
+      }
+      if (vinyl) vinyl.classList.toggle('spinning-paused', !state.bgPlaying && hasBg);
+
+      // "Our song of 2026" card reflects ourSong exclusively
+      if (cardIcon) cardIcon.innerHTML = state.ourSongPlaying ? pauseSvg : playSvg;
+      if (cd) cd.classList.toggle('spinning-paused', !state.ourSongPlaying);
+      if (eq) {
+        eq.classList.toggle('hidden', !state.ourSongPlaying);
+        eq.classList.toggle('flex', state.ourSongPlaying);
+      }
+    }
+
+    /* =========================================================================
+       AUTO-LOAD OFFICIAL ALBUM ART / BANNER ON 'OUR SONG OF 2026' CARD
+    ========================================================================= */
+    function setAlbumArtImage(imgUrl) {
+      const container = document.getElementById('song-album-art');
+      if (!container || !imgUrl) return;
+      container.innerHTML = `<img src="${imgUrl}" alt="Album Art" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;" />`;
+    }
+
+    function autoLoadOurSongMetadataAndArt() {
+      const container = document.getElementById('song-album-art');
+      const titleEl = document.getElementById('song-title-el');
+      const artistEl = document.getElementById('song-artist-el');
+
+      // Show clean placeholder initially if no manual albumCoverImage is provided
+      if (CONFIG.ourSong.albumCoverImage && CONFIG.ourSong.albumCoverImage.trim() !== '') {
+        setAlbumArtImage(CONFIG.ourSong.albumCoverImage.trim());
+        return;
+      }
+
+      container.innerHTML = renderPhotoOrBlank('', 'Add Album Art', true, true);
+
+      const track = parseMusicUrl(CONFIG.ourSong.url);
+      if (!track || track.platform === 'none') return;
+
+      // 1. YouTube / YouTube Music -> maxresdefault.jpg with hqdefault.jpg fallback + noembed title/artist
+      if (track.platform === 'youtube' && track.id) {
+        const maxResUrl = `https://img.youtube.com/vi/${track.id}/maxresdefault.jpg`;
+        const hqUrl = `https://img.youtube.com/vi/${track.id}/hqdefault.jpg`;
+        const probe = new Image();
+        probe.onload = () => {
+          // YouTube returns a 120x90 grey placeholder when maxresdefault doesn't exist
+          setAlbumArtImage(probe.naturalWidth > 120 ? maxResUrl : hqUrl);
+        };
+        probe.onerror = () => setAlbumArtImage(hqUrl);
+        probe.src = maxResUrl;
+
+        // Optionally auto-fill title/artist if left blank
+        if (!CONFIG.ourSong.title || !CONFIG.ourSong.artist) {
+          fetch(`https://noembed.com/embed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${track.id}`)}`)
+            .then(r => r.json())
+            .then(data => {
+              if (!CONFIG.ourSong.title && data.title && titleEl) titleEl.textContent = data.title;
+              if (!CONFIG.ourSong.artist && data.author_name && artistEl) artistEl.textContent = data.author_name.replace(/ - Topic$/i, '');
+            })
+            .catch(() => { });
+        }
+      }
+
+      // 2. Spotify -> public oEmbed endpoint
+      else if (track.platform === 'spotify') {
+        fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(track.url)}`)
+          .then(r => r.json())
+          .then(data => {
+            if (data.thumbnail_url) setAlbumArtImage(data.thumbnail_url);
+            if (!CONFIG.ourSong.title && data.title && titleEl) titleEl.textContent = data.title;
+          })
+          .catch(() => { });
+      }
+
+      // 3. Apple Music -> public iTunes Lookup API (600x600 artwork)
+      else if (track.platform === 'apple' && track.id) {
+        fetch(`https://itunes.apple.com/lookup?id=${encodeURIComponent(track.id)}`)
+          .then(r => r.json())
+          .then(data => {
+            const item = data.results && data.results[0];
+            if (!item) return;
+            const art = item.artworkUrl100 ? item.artworkUrl100.replace('100x100bb', '600x600bb') : null;
+            if (art) setAlbumArtImage(art);
+            if (!CONFIG.ourSong.title && (item.trackName || item.collectionName) && titleEl) {
+              titleEl.textContent = item.trackName || item.collectionName;
+            }
+            if (!CONFIG.ourSong.artist && item.artistName && artistEl) {
+              artistEl.textContent = item.artistName;
+            }
+          })
+          .catch(() => { });
+      }
+    }
+
+    /* =========================================================================
+       NAVIGATION & SCREEN FLOW
+    ========================================================================= */
+    function goToScreen(screenId) {
+      // Automatically stop Our Song & resume Background Music when leaving the Song screen
+      if (state.currentScreen === 'song' && screenId !== 'song') {
+        stopOurSongAndResumeBg(true);
+      }
+
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`screen-${screenId}`);
+      if (target) {
+        target.classList.add('active');
+        state.currentScreen = screenId;
+      }
+
+      if (screenId === 'hub') {
+        refreshHubState();
+      } else if (screenId === 'camera') {
+        state.cameraIndex = -1;
+        renderCameraLCD();
+      } else if (screenId === 'wishes-final') {
+        revealMochiWishes();
+      }
+    }
+
+    function openSurprise(key) {
+      state.openedSurprises[key] = true;
+      goToScreen(key);
+    }
+
+    function replayRecap() {
+      state.openedSurprises = { memories: false, song: false, letter: false };
+      state.envelopeOpened = false;
+      state.letterTyped = false;
+      state.hubHeartAnimated = false;
+
+      // Reset envelope view
+      const env = document.getElementById('envelope-container');
+      const card = document.getElementById('letter-card');
+      env.classList.remove('hidden', 'envelope-open');
+      card.classList.add('hidden');
+      document.getElementById('letter-typewriter').innerHTML = '';
+
+      goToScreen('cover');
+    }
+
+    /* =========================================================================
+       HUB PROGRESS & PIXEL HEART ANIMATION
+    ========================================================================= */
+    const HEART_MATRIX = [
+      "011000110",
+      "122101221",
+      "123212221",
+      "122222221",
+      "012222210",
+      "001222100",
+      "000121000",
+      "000010000"
+    ];
+
+    function buildPixelHeart(containerId, prefilled = false) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      const fillCells = [];
+
+      HEART_MATRIX.forEach((row) => {
+        row.split('').forEach((val) => {
+          const cell = document.createElement('div');
+          cell.className = 'pixel-cell';
+          if (val === '1') {
+            cell.classList.add('border-px');
+          } else if (val === '2' || val === '3') {
+            cell.dataset.fillType = val === '3' ? 'filled-shine' : (Math.random() > 0.45 ? 'filled-red' : 'filled-pink');
+            if (prefilled) cell.classList.add(cell.dataset.fillType);
+            fillCells.push(cell);
+          }
+          container.appendChild(cell);
+        });
+      });
+
+      return fillCells;
+    }
+
+    function refreshHubState() {
+      const openedCount = Object.values(state.openedSurprises).filter(Boolean).length;
+
+      ['memories', 'song', 'letter'].forEach((k) => {
+        const statusEl = document.getElementById(`status-${k}`);
+        if (statusEl) statusEl.style.opacity = state.openedSurprises[k] ? '1' : '0';
+      });
+
+      const counterEl = document.getElementById('hub-counter');
+      const eyebrowEl = document.getElementById('hub-eyebrow');
+      const headingEl = document.getElementById('hub-heading');
+      const heartUnlockEl = document.getElementById('hub-heart-unlock');
+
+      if (openedCount < 3) {
+        counterEl.textContent = `${openedCount} of 3 opened`;
+        counterEl.classList.remove('hidden');
+        heartUnlockEl.classList.add('hidden');
+        heartUnlockEl.classList.remove('flex');
+        eyebrowEl.textContent = 'THREE THINGS FROM OUR YEAR';
+        headingEl.innerHTML = 'Pick a <span class="italic text-[#f48ca3]">surprise</span>';
+      } else {
+        counterEl.classList.add('hidden');
+        eyebrowEl.textContent = 'ALL THREE OPENED';
+        headingEl.innerHTML = 'You opened every <span class="italic text-[#f48ca3]">gift</span>';
+        heartUnlockEl.classList.remove('hidden');
+        heartUnlockEl.classList.add('flex');
+
+        if (!state.hubHeartAnimated) {
+          state.hubHeartAnimated = true;
+          const cells = buildPixelHeart('hub-pixel-heart', false);
+          const label = document.getElementById('hub-heart-label');
+          label.style.opacity = '0';
+
+          // Animate pixel-by-pixel from bottom to top
+          cells.reverse().forEach((cell, idx) => {
+            setTimeout(() => {
+              cell.classList.add(cell.dataset.fillType);
+              if (idx === cells.length - 1) {
+                label.style.opacity = '1';
+              }
+            }, idx * 45);
+          });
+        }
+      }
+    }
+
+    /* =========================================================================
+       BLANK PHOTO PLACEHOLDER HELPER
+    ========================================================================= */
+    function renderPhotoOrBlank(imagePath, label, darkTheme = false, alignTop = false) {
+      if (imagePath && imagePath.trim() !== '') {
+        return `<img src="${imagePath}" alt="${label}" class="w-full h-full object-cover" />`;
+      }
+      const cls = darkTheme ? 'blank-photo-slot-dark' : 'blank-photo-slot';
+      if (alignTop) {
+        // Keeps the center completely clear for the Play/Pause button on the album card
+        return `
+          <div class="${cls} w-full h-full !justify-between py-4 px-3">
+            <div class="flex items-center gap-1.5 opacity-75">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <circle cx="8.5" cy="10.5" r="1.5"></circle>
+                <path d="M21 15l-5-5L5 21"></path>
+              </svg>
+              <span class="text-[10px] uppercase tracking-[0.18em] font-medium">${label}</span>
+            </div>
+            <span class="text-[9px] tracking-wider opacity-45">Tap play to listen</span>
+          </div>
+        `;
+      }
+      return `
+        <div class="${cls} w-full h-full p-2">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="mb-1 opacity-75">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <circle cx="8.5" cy="10.5" r="1.5"></circle>
+            <path d="M21 15l-5-5L5 21"></path>
+          </svg>
+          <span class="text-[10px] font-medium tracking-wide opacity-80">${label}</span>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       SURPRISE 1: POLAROIDS & LIGHTBOX
+    ========================================================================= */
+    function renderPolaroids() {
+      const stage = document.getElementById('polaroid-stage');
+      const positions = [
+        'top-2 left-2 -rotate-6 z-10',
+        'top-14 right-2 rotate-6 z-20',
+        'bottom-2 left-1/2 -translate-x-1/2 -rotate-2 z-30'
+      ];
+
+      stage.innerHTML = CONFIG.polaroids.map((item, idx) => `
+        <div
+          onclick="openPolaroidLightbox(${idx})"
+          class="polaroid-card absolute w-[156px] ${positions[idx % positions.length]}"
+        >
+          <div class="w-full aspect-[4/4.6] rounded-[2px] overflow-hidden mb-2">
+            ${renderPhotoOrBlank(item.image, `Add Photo ${idx + 1}`, false)}
+          </div>
+          <div class="flex items-baseline justify-between px-0.5">
+            <span class="text-[9px] font-ui text-[#7a1622]/60">${item.no}</span>
+            <span class="font-handwritten text-base text-[#3a1a1f] truncate ml-1">${item.caption}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPolaroidLightbox(index) {
+      const item = CONFIG.polaroids[index];
+      if (!item) return;
+      document.getElementById('lightbox-photo-container').innerHTML =
+        renderPhotoOrBlank(item.image, `Add Photo ${index + 1}`, false);
+      document.getElementById('lightbox-no').textContent = `No. ${index + 1}`;
+      document.getElementById('lightbox-caption').textContent = item.caption;
+
+      const lb = document.getElementById('polaroid-lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closePolaroidLightbox() {
+      const lb = document.getElementById('polaroid-lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    /* =========================================================================
+       SURPRISE 2: SONG HEART TOGGLE
+    ========================================================================= */
+    function toggleSongHeart() {
+      state.songHearted = !state.songHearted;
+      const svg = document.getElementById('song-heart-svg');
+      if (state.songHearted) {
+        svg.setAttribute('fill', '#f48ca3');
+        svg.setAttribute('stroke', '#f48ca3');
+      } else {
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+      }
+    }
+
+    /* =========================================================================
+       SURPRISE 3A: ENVELOPE OPEN & TYPEWRITER LETTER
+    ========================================================================= */
+    function openEnvelope() {
+      if (state.envelopeOpened) return;
+      state.envelopeOpened = true;
+
+      const env = document.getElementById('envelope-container');
+      env.classList.add('envelope-open');
+
+      setTimeout(() => {
+        env.classList.add('hidden');
+        const card = document.getElementById('letter-card');
+        card.classList.remove('hidden');
+        startLetterTypewriter();
+      }, 650);
+    }
+
+    function startLetterTypewriter() {
+      if (state.letterTyped) return;
+      state.letterTyped = true;
+
+      const el = document.getElementById('letter-typewriter');
+      const fullText = CONFIG.letterText;
+      // Split out final sentence for soft rose highlight
+      const lastPeriodIdx = fullText.lastIndexOf('? ');
+      const splitPoint = lastPeriodIdx !== -1 ? lastPeriodIdx + 2 : fullText.length;
+
+      let i = 0;
+      function typeStep() {
+        if (i <= fullText.length) {
+          const current = fullText.slice(0, i);
+          if (i > splitPoint) {
+            const before = fullText.slice(0, splitPoint);
+            const highlighted = fullText.slice(splitPoint, i);
+            el.innerHTML = `${before}<span class="rose-highlight">${highlighted}</span>`;
+          } else {
+            el.textContent = current;
+          }
+          i++;
+          setTimeout(typeStep, 26);
+        }
+      }
+      typeStep();
+    }
+
+    /* =========================================================================
+       SURPRISE 3B: RETRO DIGITAL CAMERA ROLL
+    ========================================================================= */
+    function renderCameraLCD() {
+      const lcd = document.getElementById('camera-lcd-content');
+      const total = CONFIG.cameraRoll.length;
+
+      if (state.cameraIndex === -1) {
+        lcd.innerHTML = `
+          <div class="flex flex-col items-center justify-center text-center px-3">
+            <span class="font-serif-romantic italic text-2xl text-[#fdf6ec]">Our ${CONFIG.year}</span>
+            <span class="text-[9px] uppercase tracking-[0.2em] text-[#f48ca3] mt-2">${total} memories</span>
+          </div>
+        `;
+      } else if (state.cameraIndex >= 0 && state.cameraIndex < total) {
+        const slide = CONFIG.cameraRoll[state.cameraIndex];
+        lcd.innerHTML = `
+          <div class="w-full h-full relative overflow-hidden">
+            ${renderPhotoOrBlank(slide.image, `Camera Photo ${state.cameraIndex + 1}`, true)}
+            <!-- Retro HUD Overlay -->
+            <div class="absolute top-2 left-2.5 right-2.5 flex items-center justify-between text-[9px] font-mono text-[#fdf6ec]/85 pointer-events-none">
+              <span class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500 inline-block animate-pulse"></span>
+                ${state.cameraIndex + 1}/${total} · REC
+              </span>
+              <span>${slide.date || CONFIG.year}</span>
+            </div>
+            <div class="absolute bottom-1.5 left-2.5 right-2.5 text-[10px] font-handwritten text-[#fdf6ec]/90 truncate pointer-events-none">
+              ${slide.caption}
+            </div>
+          </div>
+        `;
+
+        // Apply per-photo framing directly to the rendered <img>
+        const img = lcd.querySelector('img');
+        if (img) {
+          const fit = slide.fit || 'cover';
+          img.style.setProperty('width', '100%', 'important');
+          img.style.setProperty('height', '100%', 'important');
+          img.style.setProperty('object-fit', fit, 'important');
+          img.style.setProperty('object-position', slide.position || 'center top', 'important');
+          if (fit === 'contain') {
+            img.style.setProperty('background-color', '#0d0d0d', 'important');
+          }
+        }
+      } else {
+        lcd.innerHTML = `
+          <div class="flex flex-col items-center justify-center text-center px-3">
+            <span class="font-mono text-xs tracking-[0.22em] text-[#e7c39c]">END OF ROLL</span>
+            <span class="text-[10px] text-[#fdf6ec]/60 mt-1.5">${total} memories · ${CONFIG.year}</span>
+            <span class="text-[9px] text-[#f48ca3] mt-3">tap to replay</span>
+          </div>
+        `;
+      }
+    }
+
+    function advanceCameraRoll() {
+      const total = CONFIG.cameraRoll.length;
+      if (state.cameraIndex < total) {
+        state.cameraIndex++;
+      } else {
+        state.cameraIndex = -1;
+      }
+      renderCameraLCD();
+    }
+
+    /* =========================================================================
+       FINAL SCREEN: MOCHI WISHES
+    ========================================================================= */
+    function renderMochiWishes() {
+      const container = document.getElementById('mochi-wishes-container');
+      const rotations = ['-3deg', '2.5deg', '-1.5deg'];
+
+      container.innerHTML = CONFIG.wishes.map((wish, idx) => `
+        <div class="mochi-card flex flex-col items-center" style="--rot: ${rotations[idx % rotations.length]}">
+          <!-- Cute Mochi Character SVG with Bow -->
+          <svg viewBox="0 0 80 46" class="w-16 h-10 -mb-2 z-10 drop-shadow">
+            <!-- Little Red Bow -->
+            <circle cx="40" cy="8" r="3.5" fill="#e13b53"/>
+            <path d="M40 8 L31 3 L33 12 Z M40 8 L49 3 L47 12 Z" fill="#f48ca3"/>
+            <!-- Mochi Head -->
+            <path d="M16 42 C16 20, 26 12, 40 12 C54 12, 64 20, 64 42 Z" fill="#fdf6ec"/>
+            <!-- Cute Eyes & Blush -->
+            <circle cx="32" cy="28" r="2.5" fill="#3a1a1f"/>
+            <circle cx="48" cy="28" r="2.5" fill="#3a1a1f"/>
+            <ellipse cx="26" cy="32" rx="3.5" ry="2" fill="#f48ca3" opacity="0.65"/>
+            <ellipse cx="54" cy="32" rx="3.5" ry="2" fill="#f48ca3" opacity="0.65"/>
+            <path d="M37 31 Q40 34 43 31" stroke="#3a1a1f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+          <!-- Handwritten Wish Note -->
+          <div class="bg-[#fdf6ec] text-[#3a1a1f] px-5 py-2.5 rounded-xl shadow-lg border border-[#e7c39c]/40 text-center min-w-[220px]">
+            <p class="font-handwritten text-xl leading-tight">${wish}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function revealMochiWishes() {
+      const cards = document.querySelectorAll('#mochi-wishes-container .mochi-card');
+      cards.forEach((c) => c.classList.remove('revealed'));
+      cards.forEach((c, idx) => {
+        setTimeout(() => c.classList.add('revealed'), 200 + idx * 350);
+      });
+    }
+
+    /* =========================================================================
+       AMBIENT SPARKLES & INITIALIZATION
+    ========================================================================= */
+    function initParticles() {
+      const layer = document.getElementById('particles-layer');
+      const symbols = ['✦', '·', '✧', '·'];
+      for (let i = 0; i < 18; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'sparkle';
+        sp.textContent = symbols[i % symbols.length];
+        sp.style.left = `${Math.random() * 94 + 3}%`;
+        sp.style.top = `${Math.random() * 92 + 4}%`;
+        sp.style.setProperty('--dur', `${6 + Math.random() * 6}s`);
+        sp.style.animationDelay = `${Math.random() * 5}s`;
+        layer.appendChild(sp);
+      }
+    }
+
+    function initApp() {
+      // Apply CONFIG text values
+      document.title = `Our ${CONFIG.year} Recap`;
+      document.getElementById('cover-top-text').textContent = `our ${CONFIG.year} recap`;
+      document.getElementById('vinyl-couple-names').textContent = CONFIG.coupleNames;
+      document.getElementById('final-signature').textContent = CONFIG.coupleNames;
+      document.getElementById('letter-to-name').textContent = CONFIG.toName;
+      document.getElementById('letter-from-name').textContent = CONFIG.fromName;
+      document.getElementById('envelope-initial').textContent = (CONFIG.fromName || 'S').charAt(0).toUpperCase();
+      document.getElementById('song-title-el').textContent = CONFIG.ourSong.title || 'Our Song';
+      document.getElementById('song-artist-el').textContent = CONFIG.ourSong.artist || '';
+
+      document.querySelectorAll('.js-year').forEach(el => el.textContent = CONFIG.year);
+      document.querySelectorAll('.js-next-year').forEach(el => el.textContent = CONFIG.nextYear);
+
+      // Pre-initialize all audio players (HTML5 + YouTube + Inline Embeds) & auto-load album art
+      initAllAudioPlayers();
+      autoLoadOurSongMetadataAndArt();
+
+      // Render Polaroids, Pixel Heart Intro, Mochi Wishes, and Sparkles
+      renderPolaroids();
+      buildPixelHeart('intro-pixel-heart', true);
+      renderMochiWishes();
+      initParticles();
+      updateMusicUI();
+
+      // Synchronous one-time user-gesture unlock for Chrome, Safari & mobile autoplay policies
+      function unlockAndStartBg() {
+        if (state.audioUnlocked) return;
+        state.audioUnlocked = true;
+        document.removeEventListener('pointerdown', unlockAndStartBg, true);
+        document.removeEventListener('click', unlockAndStartBg, true);
+
+        if (
+          state.bgTrack &&
+          (state.bgTrack.platform === 'youtube' || state.bgTrack.platform === 'direct') &&
+          !state.bgPlaying &&
+          !state.ourSongPlaying
+        ) {
+          playBgMusic();
+        }
+      }
+      document.addEventListener('pointerdown', unlockAndStartBg, true);
+      document.addEventListener('click', unlockAndStartBg, true);
+
+      // Bind Start Recap CTA (synchronously unlocks & starts background music)
+      document.getElementById('start-recap-btn').addEventListener('click', () => {
+        unlockAndStartBg();
+        goToScreen('hub');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+
+</html>
